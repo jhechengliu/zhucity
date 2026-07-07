@@ -1,0 +1,46 @@
+name: Deploy to SiteGround via SSH
+
+# 這裡提供了兩種部署觸發方式：
+# 1. 自動部署 (目前被註解掉)：取消註解 `push` 段落即可在 push 到 main 後自動觸發。
+# 2. 手動觸發 (已啟動)：點擊 GitHub Actions 上的 "Run workflow"，藉由變數強制您確認目標資料夾，減少失誤。
+
+on:
+  # push:
+  #   branches:
+  #     - main
+  workflow_dispatch:
+    inputs:
+      target_dir:
+        description: '確認本次要部署的確切目標路徑 (例如: ~/public_html 或 ~/public_html/campaign-2026)'
+        required: true
+        default: '~/public_html/'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js Static Export
+        run: npm run build
+
+      - name: Deploy to SiteGround via SSH Rsync
+        uses: easingthemes/ssh-deploy@main
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          ARGS: "-rlgoDzvc -i"  # 使用 Rsync 比對檔案差異，只上傳更改的部分
+          SOURCE: "out/"        # Next.js 靜態輸出的預設資料夾
+          REMOTE_HOST: ${{ secrets.SSH_HOST }}
+          REMOTE_USER: ${{ secrets.SSH_USER }}
+          REMOTE_PORT: '18765'  # SiteGround SSH 預設連線 Port
+          TARGET: ${{ github.event.inputs.target_dir }}

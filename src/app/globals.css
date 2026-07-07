@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --brand-bg: #141210;
+  --brand-surface: #211d19;
+  --brand-surface-deep: #0f0d0b;
+  --brand-foreground: #f7efe4;
+  --brand-muted: #c7b59f;
+  --brand-accent: #d88332;
+  --brand-line: rgba(247, 239, 228, 0.12);
+
+  --background: var(--brand-bg);
+  --foreground: var(--brand-foreground);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-surface-deep: var(--brand-surface-deep);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-accent: var(--brand-accent);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: rgba(216, 131, 50, 0.35);
+}
+
+.ambient-grid {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(216, 131, 50, 0.13), transparent 28rem),
+    radial-gradient(circle at 88% 34%, rgba(247, 239, 228, 0.07), transparent 24rem),
+    linear-gradient(180deg, rgba(20, 18, 16, 0), rgba(15, 13, 11, 0.72));
+}
+
+.image-frame {
+  border: 1px solid var(--brand-line);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 26px 90px rgba(0, 0, 0, 0.32);
+}
