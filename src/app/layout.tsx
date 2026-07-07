@@ -20,22 +20,30 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    template: "%s | 品牌名稱",
-    default: "品牌名稱 | 核心服務描述",
+    template: "%s | 竹城水電工程有限公司",
+    default: "竹城水電工程有限公司 | 新竹水電空調消防工程",
   },
   description:
-    "用一句可替換的描述整理品牌核心服務、主要受眾與下一步行動。",
+    "竹城水電工程有限公司為經濟部合格甲級水電冷凍空調承裝業，承接新竹、桃園、苗栗地區水電、空調、消防、弱電與給排水工程。",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "品牌名稱 | 核心服務描述",
+    title: "竹城水電工程有限公司 | 新竹水電空調消防工程",
     description:
-      "整理品牌核心訊息、內容重點與聯絡入口，讓訪客快速理解下一步。",
+      "承接高低壓電氣、給排水、冷凍空調、消防工程、通信監控與維修保養檢測。",
     type: "website",
     locale: "zh_TW",
     url: siteUrl,
-    siteName: "品牌名稱",
+    siteName: "竹城水電工程有限公司",
+    images: [
+      {
+        url: "/images/zhucity/hero-mep-room.png",
+        width: 1672,
+        height: 941,
+        alt: "竹城水電機電設備室主視覺",
+      },
+    ],
   },
 };
 

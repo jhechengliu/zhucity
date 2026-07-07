@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --brand-bg: #141210;
-  --brand-surface: #211d19;
-  --brand-surface-deep: #0f0d0b;
-  --brand-foreground: #f7efe4;
-  --brand-muted: #c7b59f;
-  --brand-accent: #d88332;
-  --brand-line: rgba(247, 239, 228, 0.12);
+  --brand-bg: #070c13;
+  --brand-surface: #111827;
+  --brand-surface-deep: #020617;
+  --brand-foreground: #f8fafc;
+  --brand-muted: #94a3b8;
+  --brand-accent: #f59e0b;
+  --brand-line: rgba(248, 250, 252, 0.12);
 
   --background: var(--brand-bg);
   --foreground: var(--brand-foreground);
@@ -53,18 +53,114 @@ img {
 }
 
 ::selection {
-  background: rgba(216, 131, 50, 0.35);
+  background: rgba(245, 158, 11, 0.35);
 }
 
 .ambient-grid {
   background-image:
-    radial-gradient(circle at 20% 10%, rgba(216, 131, 50, 0.13), transparent 28rem),
-    radial-gradient(circle at 88% 34%, rgba(247, 239, 228, 0.07), transparent 24rem),
-    linear-gradient(180deg, rgba(20, 18, 16, 0), rgba(15, 13, 11, 0.72));
+    radial-gradient(circle at 20% 10%, rgba(245, 158, 11, 0.13), transparent 28rem),
+    radial-gradient(circle at 88% 34%, rgba(37, 99, 235, 0.12), transparent 24rem),
+    linear-gradient(180deg, rgba(7, 12, 19, 0), rgba(2, 6, 23, 0.72));
 }
 
 .image-frame {
   border: 1px solid var(--brand-line);
   background: rgba(255, 255, 255, 0.03);
   box-shadow: 0 26px 90px rgba(0, 0, 0, 0.32);
+}
+
+.hero-light-flow {
+  pointer-events: none;
+  opacity: 0.34;
+  background:
+    linear-gradient(
+      105deg,
+      transparent 18%,
+      rgba(37, 99, 235, 0.12) 38%,
+      rgba(245, 158, 11, 0.13) 49%,
+      transparent 64%
+    );
+  mix-blend-mode: screen;
+  transform: translateX(-18%);
+  animation: hero-light-flow 13s ease-in-out infinite alternate;
+}
+
+.section-flow {
+  pointer-events: none;
+  opacity: 0.54;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.11), transparent 22rem),
+    radial-gradient(circle at 78% 18%, rgba(37, 99, 235, 0.13), transparent 26rem),
+    linear-gradient(
+      112deg,
+      transparent 8%,
+      rgba(37, 99, 235, 0.035) 42%,
+      rgba(245, 158, 11, 0.045) 56%,
+      transparent 86%
+    );
+}
+
+.section-flow::after {
+  position: absolute;
+  inset: -12% -38%;
+  content: "";
+  background: linear-gradient(
+    104deg,
+    transparent 18%,
+    rgba(37, 99, 235, 0.045) 44%,
+    rgba(245, 158, 11, 0.045) 54%,
+    transparent 78%
+  );
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  transform: translateX(-16%);
+  animation: section-light-flow 18s ease-in-out infinite alternate;
+}
+
+.section-flow-services {
+  background-position: center;
+}
+
+.section-flow-contact {
+  opacity: 0.54;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.12), transparent 20rem),
+    radial-gradient(circle at 84% 8%, rgba(37, 99, 235, 0.16), transparent 30rem),
+    linear-gradient(180deg, rgba(2, 6, 23, 0.08), rgba(2, 6, 23, 0.62));
+}
+
+.soft-gradient-field {
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(37, 99, 235, 0.11), transparent 24rem),
+    radial-gradient(circle at 86% 12%, rgba(245, 158, 11, 0.13), transparent 22rem),
+    linear-gradient(135deg, rgba(37, 99, 235, 0.06), transparent 42%, rgba(245, 158, 11, 0.08));
+}
+
+@keyframes hero-light-flow {
+  from {
+    transform: translateX(-18%);
+  }
+
+  to {
+    transform: translateX(12%);
+  }
+}
+
+@keyframes section-light-flow {
+  from {
+    transform: translateX(-16%);
+  }
+
+  to {
+    transform: translateX(12%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-light-flow,
+  .section-flow::after {
+    animation: none;
+    transform: none;
+  }
 }

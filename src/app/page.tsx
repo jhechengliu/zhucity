@@ -4,71 +4,98 @@ import { TrackedLink } from "@/components/tracked-link";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-const featureCards = [
+const phoneHref = "tel:+88635424513";
+const mobileHref = "tel:+886910141556";
+const emailHref = "mailto:tel.t424513@msa.hinet.net";
+const mapHref =
+  "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E7%AB%B9%E5%B8%82%E5%85%89%E8%8F%AF%E4%BA%8C%E8%A1%9793-6%E8%99%9F1%E6%A8%93";
+const mapEmbedSrc =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.2869348604636!2d120.97609489999999!3d24.8198592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346835cd806bdc8d%3A0x74ac4b34135b575f!2zMzAw5paw56u55biC5YyX5Y2A5YWJ6I-v5LqM6KGXOTPomZ8!5e0!3m2!1szh-TW!2stw!4v1433925413027";
+const phoneCtaLabel = "工程諮詢";
+
+const navItems = [
+  { label: "關於我們", href: "/about-us" },
+  { label: "工程實績", href: "/product" },
+  { label: "水電知識家", href: "/news" },
+  { label: "聯絡我們", href: "/contact-us" },
+];
+
+const serviceGroups = [
   {
-    label: "重點一",
-    title: "用一句短句承接第一個內容重點。",
-    description: "這裡適合放產品、服務、空間或作品的實際描述；沒有內容時可以整段刪除。",
-    image: "/images/visual-primary.svg",
-    alt: "第一個內容重點的視覺位置",
+    label: "高低壓電氣",
+    title: "輸配電、弱電、照明與電錶申請",
+    description:
+      "承接工廠、公司、商店、大樓與住家的高低壓電氣工程，包含配電盤、動力配線、接地、避雷針與照明配置。",
+    image: "/images/zhucity/electrical-panel.jpg",
+    alt: "室內停車場旁的高低壓配電盤設備",
   },
   {
-    label: "重點二",
-    title: "需要補充時，再加入第二個重點。",
-    description: "避免為了版型湊滿段落；只保留真正能幫助訪客理解的內容。",
-    image: "/images/visual-detail.svg",
-    alt: "第二個內容重點的視覺位置",
+    label: "給排水與衛浴",
+    title: "給水、排水、衛生設備與水錶申請",
+    description:
+      "規劃給排水管線、衛浴設備、水錶配置、化糞池與污排水系統，依照現場條件安排施工與檢測。",
+    image: "/images/zhucity/plumbing-pipes.jpg",
+    alt: "新建工程樓板鋼筋中的給排水配管",
   },
   {
-    label: "重點三",
-    title: "最後放使用者下一步需要知道的事。",
-    description: "可以是流程、到訪方式、服務範圍或聯絡前需要確認的資訊。",
-    image: "/images/visual-action.svg",
-    alt: "第三個內容重點的視覺位置",
+    label: "冷凍空調",
+    title: "冷氣、中央空調、箱型與分離式系統",
+    description:
+      "提供冷氣空調設計、安裝、維修、保養與檢測，涵蓋中央空調、箱型、窗型與分離式設備。",
+    image: "/images/zhucity/hvac-maintenance.jpg",
+    alt: "技師在空調箱內更換濾網進行保養",
+  },
+  {
+    label: "消防與通訊監控",
+    title: "消防設備、排煙、通信與監控配置",
+    description:
+      "處理消防配管、設備工程、排煙系統與網路通信監控配置，讓機電系統能配合建築與現場管理需求。",
+    image: "/images/zhucity/fire-piping.jpg",
+    alt: "地下停車場天花板消防紅色配管",
   },
 ];
 
-const infoCards = [
+const proofItems = [
+  "經濟部合格甲級水電冷凍空調承裝業",
+  "新竹、桃園、苗栗地區工程服務",
+  "設計、安裝、維修、保養、檢測整合",
+];
+
+const projectImages = [
   {
-    label: "位置",
-    title: "地址或服務區域",
-    detail: "開啟地圖",
-    href: "https://maps.google.com/",
-    eventName: "map_click" as const,
-    ctaLocation: "info_section",
+    src: "/images/zhucity/panel-installation.jpg",
+    alt: "配電盤吊裝定位施工現場",
+    title: "配電盤吊裝定位",
   },
   {
-    label: "時間",
-    title: "營業時間或服務時段",
-    detail: "確認時段",
-    href: "mailto:contact@example.com",
-    eventName: "contact_click" as const,
-    ctaLocation: "info_section",
+    src: "/images/zhucity/hero-hvac-piping.jpg",
+    alt: "室內天花冷氣配管施工現場",
+    title: "冷氣配管工程",
   },
   {
-    label: "電話",
-    title: "聯絡電話",
-    detail: "直接撥打",
-    href: "tel:0200000000",
-    eventName: "phone_click" as const,
-    ctaLocation: "info_section",
-  },
-  {
-    label: "社群",
-    title: "社群或作品連結",
-    detail: "前往社群",
-    href: "https://www.instagram.com/",
-    eventName: "social_click" as const,
-    ctaLocation: "info_section",
+    src: "/images/zhucity/fire-piping.jpg",
+    alt: "停車場消防配管完成畫面",
+    title: "消防配管",
   },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "品牌名稱",
+  "@type": "LocalBusiness",
+  name: "竹城水電工程有限公司",
   url: siteUrl,
-  description: "品牌首頁整理核心訊息、內容重點與聯絡入口，協助訪客快速理解下一步。",
+  image: `${siteUrl}/images/zhucity/hero-mep-room.png`,
+  telephone: ["+886-3-542-4513", "+886-910-141-556", "+886-938-141-363"],
+  email: "tel.t424513@msa.hinet.net",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "光華二街93-6號1樓",
+    addressLocality: "新竹市",
+    addressCountry: "TW",
+  },
+  areaServed: ["新竹", "桃園", "苗栗"],
+  description:
+    "竹城水電工程有限公司為經濟部合格甲級水電冷凍空調承裝業，承接水電、冷凍空調、消防、弱電、給排水與維修保養工程。",
 };
 
 export default function Home() {
@@ -79,215 +106,347 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <main className="min-h-screen overflow-hidden bg-brand-bg text-foreground">
-        <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-brand-bg/72 backdrop-blur-md">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
-            <Link href="/" className="font-serif text-sm tracking-[0.24em] text-white/90 sm:tracking-[0.36em]">
-              品牌名稱
+        <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-brand-bg/82 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+            <Link href="/" className="text-base font-semibold text-white">
+              竹城水電工程有限公司
             </Link>
-            <div className="flex items-center gap-3">
+            <nav className="hidden items-center gap-6 md:flex">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-sm text-white/68 transition hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex items-center gap-2">
               <TrackedLink
-                href="mailto:contact@example.com"
-                eventName="contact_click"
+                href={phoneHref}
+                eventName="phone_click"
                 ctaLocation="header"
-                ctaLabel="聯絡我們"
-                className="hidden rounded-full border border-white/12 px-4 py-2 text-xs tracking-[0.12em] text-brand-muted transition hover:border-brand-accent hover:text-white sm:inline-flex sm:tracking-[0.18em]"
+                ctaLabel={phoneCtaLabel}
+                className="hidden min-h-10 items-center justify-center rounded-full bg-brand-accent px-4 text-sm font-medium text-[#111827] transition hover:bg-[#ffb020] sm:inline-flex"
               >
-                聯絡
+                {phoneCtaLabel}
               </TrackedLink>
-              <details className="group relative">
-                <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/12 text-white/80 transition hover:border-brand-accent hover:text-white [&::-webkit-details-marker]:hidden">
+              <details className="group relative md:hidden">
+                <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-white/16 text-white transition hover:border-brand-accent hover:text-brand-accent [&::-webkit-details-marker]:hidden">
                   <span className="sr-only">開啟網站選單</span>
                   <span className="flex flex-col gap-1.5" aria-hidden="true">
-                    <span className="h-px w-4 bg-current transition group-open:translate-y-[7px] group-open:rotate-45" />
-                    <span className="h-px w-4 bg-current transition group-open:opacity-0" />
-                    <span className="h-px w-4 bg-current transition group-open:-translate-y-[7px] group-open:-rotate-45" />
+                    <span className="h-0.5 w-5 bg-current transition group-open:translate-y-2 group-open:rotate-45" />
+                    <span className="h-0.5 w-5 bg-current transition group-open:opacity-0" />
+                    <span className="h-0.5 w-5 bg-current transition group-open:-translate-y-2 group-open:-rotate-45" />
                   </span>
                 </summary>
-                <nav className="absolute right-0 mt-3 w-64 border border-white/10 bg-[#141210]/95 p-3 shadow-[0_24px_80px_rgba(0,0,0,0.42)] backdrop-blur-xl">
-                  <Link href="/" className="block px-4 py-3 text-sm tracking-[0.12em] text-white/76 transition hover:bg-white/[0.06] hover:text-white">
-                    首頁
-                  </Link>
-                  <a href="#mood" className="block px-4 py-3 text-sm tracking-[0.12em] text-white/76 transition hover:bg-white/[0.06] hover:text-white">
-                    內容
-                  </a>
-                  <a href="#details" className="block px-4 py-3 text-sm tracking-[0.12em] text-white/76 transition hover:bg-white/[0.06] hover:text-white">
-                    重點
-                  </a>
-                  <a href="#info" className="block px-4 py-3 text-sm tracking-[0.12em] text-white/76 transition hover:bg-white/[0.06] hover:text-white">
-                    聯絡資訊
-                  </a>
+                <nav className="absolute right-0 mt-3 w-64 rounded-lg border border-white/10 bg-[#070c13]/96 p-3 shadow-[0_24px_80px_rgba(0,0,0,0.42)] backdrop-blur-xl">
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="block rounded-md px-4 py-3 text-sm font-medium text-white/76 transition hover:bg-white/[0.06] hover:text-white"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                  <TrackedLink
+                    href={phoneHref}
+                    eventName="phone_click"
+                    ctaLocation="mobile_menu"
+                    ctaLabel={phoneCtaLabel}
+                    className="mt-2 flex min-h-11 items-center justify-center rounded-full bg-brand-accent px-4 text-sm font-semibold text-[#111827] transition hover:bg-[#ffb020]"
+                  >
+                    {phoneCtaLabel}
+                  </TrackedLink>
                 </nav>
               </details>
             </div>
           </div>
         </header>
 
-        <section className="ambient-grid relative flex min-h-[100svh] items-center px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
-          <div className="relative z-20 mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1fr_0.86fr] lg:items-end">
-            <div className="max-w-3xl pt-20 lg:pt-0">
-              <p className="mb-6 text-xs uppercase tracking-[0.26em] text-brand-accent sm:mb-7 sm:tracking-[0.42em]">
-                PRIMARY MESSAGE
+        <section className="relative isolate flex min-h-[92svh] items-end overflow-hidden px-5 pb-14 pt-28 sm:px-8 sm:pb-18 lg:px-10">
+          <Image
+            src="/images/zhucity/hero-mep-room.png"
+            alt="機電設備室中的配電盤、消防管線與空調管路"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,12,19,0.96),rgba(7,12,19,0.78)_43%,rgba(7,12,19,0.38)_72%,rgba(7,12,19,0.18))]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_56%,rgba(245,158,11,0.14),transparent_24rem),radial-gradient(circle_at_76%_28%,rgba(37,99,235,0.16),transparent_30rem)]" />
+          <div className="hero-light-flow absolute inset-0" aria-hidden="true" />
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-brand-bg to-transparent" />
+
+          <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[1fr_360px] lg:items-end">
+            <div className="max-w-4xl">
+              <p className="mb-5 text-sm font-medium text-brand-accent">
+                甲級水電冷凍空調承裝業
               </p>
-              <h1 className="font-serif text-[clamp(3.25rem,9vw,7.8rem)] font-semibold leading-[0.98] tracking-[0.03em] text-white sm:tracking-[0.08em]">
-                品牌名稱
-                <span className="block text-brand-muted">核心服務描述</span>
+              <h1 className="max-w-4xl text-5xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl">
+                竹城水電工程有限公司
               </h1>
-              <p className="mt-7 max-w-2xl text-base font-light leading-8 tracking-[0.03em] text-white/72 sm:mt-8 sm:text-xl sm:leading-10 sm:tracking-[0.08em]">
-                用一到兩句自然的文字說明品牌提供什麼、適合誰，以及訪客接下來可以做什麼。
+              <p className="mt-6 max-w-2xl text-lg leading-9 text-white/76 sm:text-xl">
+                新竹、桃園、苗栗地區水電空調工程夥伴，承接工廠、公司、商店、大樓與住家的高低壓電氣、給排水、冷凍空調、消防與通信監控工程。
               </p>
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <TrackedLink
-                  href="mailto:contact@example.com"
-                  eventName="contact_click"
+                  href={mobileHref}
+                  eventName="phone_click"
                   ctaLocation="hero"
-                  ctaLabel="主要行動"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-accent px-7 text-sm font-medium tracking-[0.14em] text-[#1b120b] transition hover:-translate-y-0.5 hover:bg-[#efa24d] sm:tracking-[0.2em]"
+                  ctaLabel={phoneCtaLabel}
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-accent px-6 text-base font-semibold text-[#111827] transition hover:bg-[#ffb020]"
                 >
-                  主要行動
+                  {phoneCtaLabel}
                 </TrackedLink>
-                <a
-                  href="#info"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/14 px-7 text-sm tracking-[0.12em] text-white/76 transition hover:border-brand-accent hover:text-white sm:tracking-[0.18em]"
+                <TrackedLink
+                  href={mapHref}
+                  eventName="map_click"
+                  ctaLocation="hero"
+                  ctaLabel="查看位置"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/24 px-6 text-base font-medium text-white transition hover:border-brand-accent hover:text-brand-accent"
                 >
-                  查看資訊
-                </a>
+                  查看位置
+                </TrackedLink>
               </div>
             </div>
 
-            <div className="image-frame relative overflow-hidden rounded-[2rem] p-3">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.45rem] bg-brand-surface">
-                <Image
-                  src="/images/visual-primary.svg"
-                  alt="首頁主視覺位置"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-bg/72 via-transparent to-white/5" />
-                <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                  <p className="text-xs uppercase tracking-[0.22em] text-brand-accent sm:tracking-[0.32em]">VISUAL NOTE</p>
-                  <p className="mt-3 max-w-sm font-serif text-2xl leading-9 text-white">
-                    放置能代表品牌的現場、產品、作品或服務畫面。
-                  </p>
-                </div>
-              </div>
+            <div className="grid gap-3 border-l border-white/20 pl-5 text-sm text-white/72">
+              <p className="text-white">工程諮詢專線</p>
+              <p>(03) 542-4513</p>
+              <p>0910-141556 / 0938-141363</p>
+              <p>新竹市光華二街93-6號1樓</p>
             </div>
           </div>
         </section>
 
-        <section id="mood" aria-label="品牌內容節奏" className="relative bg-brand-surface px-5 py-16 text-center sm:px-8 sm:py-24 lg:px-12 lg:py-32">
-          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-brand-bg to-transparent" />
-          <div className="relative mx-auto max-w-4xl">
-            <p className="font-serif text-3xl leading-[1.55] tracking-[0.04em] text-white sm:text-4xl sm:tracking-[0.12em] lg:text-5xl">
-              這裡放一段能獨立成立的核心句，
-              <br />
-              不需要為了區塊命名而多寫標題。
-            </p>
-            <p className="mx-auto mt-8 max-w-2xl text-base font-light leading-8 tracking-[0.03em] text-white/58 sm:tracking-[0.08em]">
-              如果這段沒有真實內容，可以刪除；如果保留，請讓它直接服務品牌、產品或訪客需求。
-            </p>
+        <section className="bg-brand-surface px-5 py-14 sm:px-8 lg:px-10">
+          <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
+            {proofItems.map((item) => (
+              <div
+                key={item}
+                className="border-l-2 border-brand-accent bg-white/[0.04] px-5 py-4 text-base font-medium text-white"
+              >
+                {item}
+              </div>
+            ))}
           </div>
         </section>
 
-        <section id="details" aria-label="品牌內容重點" className="bg-[#1b1713] px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-14 max-w-2xl border-l border-brand-accent/50 pl-5 sm:mb-20">
-              <p className="font-serif text-3xl leading-[1.35] tracking-[0.04em] text-white sm:text-4xl sm:tracking-[0.12em]">
-                內容區塊可以用段落或卡片承接；只有真的需要導覽時才使用標題。
-              </p>
+        <section
+          id="services"
+          className="relative isolate overflow-hidden bg-brand-bg px-5 py-18 sm:px-8 lg:px-10 lg:py-24"
+        >
+          <div className="section-flow section-flow-services absolute inset-0" aria-hidden="true" />
+          <div className="relative z-10 mx-auto max-w-7xl">
+            <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="mb-3 text-sm font-medium text-brand-accent">SERVICE</p>
+                <h2 className="max-w-3xl text-4xl font-bold leading-tight text-white sm:text-5xl">
+                  服務項目
+                </h2>
+                <p className="mt-5 max-w-2xl text-base leading-8 text-white/62">
+                  電力、管線、空調與消防依現場需求整合規劃，從設計安裝到維修保養一併處理。
+                </p>
+              </div>
+              <Link
+                href="/product"
+                className="inline-flex min-h-11 w-fit items-center justify-center rounded-full border border-white/18 px-5 text-sm font-medium text-white/78 transition hover:border-brand-accent hover:text-brand-accent"
+              >
+                查看工程實績
+              </Link>
             </div>
-            <div className="grid gap-8 lg:grid-cols-3">
-              {featureCards.map((card, index) => (
-                <article key={card.title} className={index === 1 ? "lg:mt-12" : index === 2 ? "lg:mt-24" : ""}>
-                  <div className="image-frame relative overflow-hidden rounded-[1.5rem] p-3">
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-[1.05rem] bg-brand-surface-deep">
-                      <Image
-                        src={card.image}
-                        alt={card.alt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 31vw"
-                        className="object-cover transition duration-700 hover:scale-105"
-                      />
-                    </div>
+
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+              {serviceGroups.map((service) => (
+                <article
+                  key={service.label}
+                  className="group overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] transition duration-300 hover:border-brand-accent/35 hover:bg-white/[0.055] hover:shadow-[0_24px_80px_rgba(0,0,0,0.26)]"
+                >
+                  <div className="relative aspect-[4/3] bg-brand-surface-deep">
+                    <Image
+                      src={service.image}
+                      alt={service.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                      className="object-cover transition duration-500 group-hover:scale-[1.035]"
+                    />
                   </div>
-                  <p className="mt-6 text-xs uppercase tracking-[0.22em] text-brand-accent sm:mt-7 sm:tracking-[0.34em]">{card.label}</p>
-                  <p className="mt-4 font-serif text-2xl leading-9 tracking-[0.04em] text-white sm:tracking-[0.12em]">{card.title}</p>
-                  <p className="mt-4 text-sm font-light leading-8 tracking-[0.03em] text-white/58 sm:tracking-[0.08em]">
-                    {card.description}
-                  </p>
+                  <div className="p-5">
+                    <p className="text-sm font-semibold text-brand-accent">{service.label}</p>
+                    <h3 className="mt-3 text-xl font-semibold leading-8 text-white">
+                      {service.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-white/62">
+                      {service.description}
+                    </p>
+                  </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="info" aria-label="品牌聯絡資訊" className="bg-brand-surface-deep px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1fr] lg:items-end">
+        <section className="relative isolate overflow-hidden bg-[#f3f5f7] px-5 py-18 text-[#111827] sm:px-8 lg:px-10 lg:py-24">
+          <div className="soft-gradient-field absolute inset-0" aria-hidden="true" />
+          <div className="relative z-10 mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.82fr_1fr] lg:items-center">
             <div>
-              <p className="font-serif text-4xl leading-tight tracking-[0.04em] text-white sm:text-5xl sm:tracking-[0.12em]">
-                聯絡與行動入口。
+              <p className="mb-3 text-sm font-semibold text-[#b45309]">PROCESS</p>
+              <h2 className="text-4xl font-bold leading-tight sm:text-5xl">
+                工程方式
+              </h2>
+              <p className="mt-5 text-lg leading-9 text-[#4b5563]">
+                水電、空調與消防常牽涉不同管線與設備介面。竹城水電依照場域用途、既有設備、申請需求與後續維修條件，整合經銷、設計、安裝、維修、保養與檢測。
               </p>
-              <p className="mt-6 max-w-md text-base font-light leading-8 tracking-[0.03em] text-white/58 sm:tracking-[0.08em]">
-                把訪客最後需要確認的資訊集中在這裡，並確保每個連結都能實際前往對應目的地。
-              </p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-              {infoCards.map((card) => (
-                <TrackedLink
-                  key={card.label}
-                  href={card.href}
-                  eventName={card.eventName}
-                  ctaLocation={card.ctaLocation}
-                  ctaLabel={card.detail}
-                  target={card.href.startsWith("http") ? "_blank" : undefined}
-                  rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group flex items-end justify-between gap-4 border border-white/10 bg-white/[0.03] p-5 transition hover:border-brand-accent hover:bg-white/[0.06] sm:block sm:p-6"
-                >
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-brand-accent sm:tracking-[0.3em]">{card.label}</p>
-                    <p className="mt-3 text-base leading-7 text-white sm:mt-4 sm:text-lg sm:leading-8">{card.title}</p>
-                  </div>
-                  <p className="shrink-0 text-right text-xs tracking-[0.12em] text-brand-muted transition group-hover:text-brand-accent sm:mt-4 sm:text-left">
-                    {card.detail} ↗
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                {[
+                  "工廠與公司機電配置",
+                  "商店與大樓水電空調",
+                  "住家給排水與照明",
+                  "設備保養與檢測",
+                ].map((item) => (
+                  <p key={item} className="border-l-2 border-[#2563eb] pl-4 font-semibold">
+                    {item}
                   </p>
-                </TrackedLink>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-3">
+              {projectImages.map((project, index) => (
+                <figure
+                  key={project.title}
+                  className={index === 1 ? "sm:mt-10" : index === 2 ? "sm:mt-20" : ""}
+                >
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-[#d1d5db]">
+                    <Image
+                      src={project.src}
+                      alt={project.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 22vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-sm font-semibold text-[#374151]">
+                    {project.title}
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>
         </section>
 
-        <footer className="border-t border-white/10 bg-[#0c0a09] px-5 pb-28 pt-10 sm:px-8 md:pb-10 lg:px-12">
-          <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <section
+          id="contact"
+          className="relative isolate overflow-hidden bg-brand-surface-deep px-5 py-18 sm:px-8 lg:px-10 lg:py-24"
+        >
+          <div className="section-flow section-flow-contact absolute inset-0" aria-hidden="true" />
+          <div className="relative z-10 mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.75fr_1fr] lg:items-end">
             <div>
-              <p className="font-serif text-xl tracking-[0.18em] text-white sm:tracking-[0.3em]">品牌名稱</p>
-              <p className="mt-2 text-xs tracking-[0.08em] text-white/38 sm:tracking-[0.18em]">
-                © {new Date().getFullYear()} Project Name. All rights reserved.
+              <p className="mb-3 text-sm font-medium text-brand-accent">INFO</p>
+              <h2 className="text-4xl font-bold leading-tight text-white sm:text-5xl">
+                聯絡資訊
+              </h2>
+              <p className="mt-5 text-lg leading-9 text-white/66">
+                來電或寄信時可先說明場域類型、所在縣市、需要處理的系統與預計時間，竹城水電會依需求回覆。
               </p>
             </div>
-            <TrackedLink
-              href="mailto:contact@example.com"
-              eventName="contact_click"
-              ctaLocation="footer"
-              ctaLabel="聯絡我們"
-              className="inline-flex w-fit rounded-full border border-brand-accent/50 px-5 py-3 text-sm tracking-[0.12em] text-brand-accent transition hover:bg-brand-accent hover:text-[#1b120b] sm:tracking-[0.18em]"
-            >
-              聯絡我們
-            </TrackedLink>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-lg border border-white/10 bg-white/[0.04] p-5 transition duration-300 hover:border-brand-accent/35 hover:bg-white/[0.06]">
+                <span className="block text-sm text-brand-accent">公司電話</span>
+                <span className="mt-2 block text-xl font-semibold text-white">(03) 542-4513</span>
+                <TrackedLink
+                  href={phoneHref}
+                  eventName="phone_click"
+                  ctaLocation="contact"
+                  ctaLabel="電話諮詢"
+                  className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full border border-brand-accent/50 px-4 text-sm font-medium text-brand-accent transition hover:bg-brand-accent hover:text-[#111827]"
+                >
+                  電話諮詢
+                </TrackedLink>
+              </div>
+              <div className="rounded-lg border border-white/10 bg-white/[0.04] p-5 transition duration-300 hover:border-brand-accent/35 hover:bg-white/[0.06]">
+                <span className="block text-sm text-brand-accent">工程諮詢</span>
+                <span className="mt-2 block text-xl font-semibold text-white">0910-141556</span>
+                <TrackedLink
+                  href={mobileHref}
+                  eventName="phone_click"
+                  ctaLocation="contact"
+                  ctaLabel={phoneCtaLabel}
+                  className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full border border-brand-accent/50 px-4 text-sm font-medium text-brand-accent transition hover:bg-brand-accent hover:text-[#111827]"
+                >
+                  {phoneCtaLabel}
+                </TrackedLink>
+              </div>
+              <div className="rounded-lg border border-white/10 bg-white/[0.04] p-5 transition duration-300 hover:border-brand-accent/35 hover:bg-white/[0.06]">
+                <span className="block text-sm text-brand-accent">公司電郵</span>
+                <span className="mt-2 block text-base font-semibold text-white">
+                  tel.t424513@msa.hinet.net
+                </span>
+                <TrackedLink
+                  href={emailHref}
+                  eventName="contact_click"
+                  ctaLocation="contact"
+                  ctaLabel="寄信洽詢"
+                  className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full border border-brand-accent/50 px-4 text-sm font-medium text-brand-accent transition hover:bg-brand-accent hover:text-[#111827]"
+                >
+                  寄信洽詢
+                </TrackedLink>
+              </div>
+              <div className="rounded-lg border border-white/10 bg-white/[0.04] p-5 transition duration-300 hover:border-brand-accent/35 hover:bg-white/[0.06]">
+                <span className="block text-sm text-brand-accent">公司地址</span>
+                <span className="mt-2 block text-base font-semibold leading-7 text-white">
+                  新竹市光華二街93-6號1樓
+                </span>
+                <TrackedLink
+                  href={mapHref}
+                  eventName="map_click"
+                  ctaLocation="contact"
+                  ctaLabel="查看位置"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full border border-brand-accent/50 px-4 text-sm font-medium text-brand-accent transition hover:bg-brand-accent hover:text-[#111827]"
+                >
+                  查看位置
+                </TrackedLink>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] lg:col-span-2">
+              <iframe
+                src={mapEmbedSrc}
+                title="竹城水電工程有限公司位置地圖"
+                className="h-[320px] w-full border-0 md:h-[420px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </section>
+
+        <footer className="border-t border-white/10 bg-[#070c13] px-5 py-8 sm:px-8 lg:px-10">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-lg font-semibold text-white">竹城水電工程有限公司</p>
+              <p className="mt-2 text-sm text-white/48">
+                © {new Date().getFullYear()} Zhu City Plumbing & Electrical Engineering Co., Ltd.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-4 text-sm text-white/62">
+              {navItems.map((item) => (
+                <Link key={item.href} href={item.href} className="hover:text-white">
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </footer>
-
-        <div className="fixed inset-x-4 bottom-4 z-50 md:hidden">
-          <TrackedLink
-            href="mailto:contact@example.com"
-            eventName="contact_click"
-            ctaLocation="mobile_sticky"
-            ctaLabel="主要行動"
-            className="flex min-h-14 items-center justify-center rounded-full border border-brand-accent/40 bg-brand-accent px-6 text-sm font-medium tracking-[0.14em] text-[#1b120b] shadow-[0_18px_48px_rgba(0,0,0,0.42)] backdrop-blur-md"
-          >
-            主要行動
-          </TrackedLink>
-        </div>
       </main>
     </>
   );

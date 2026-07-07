@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Built the Zhu City Plumbing & Electrical Engineering demo landing page with static routes, official service content, local business metadata, Google Maps embed, and updated visual assets.
 - Revised the starter page and AI rules to use headings only when they carry real content or navigation value.
 - Reworked the starter page as a low-specificity wireframe instead of a concrete mock brand.
 - Added a reusable GSAP motion system with client-only wrapper components and `data-motion-*` hooks.
